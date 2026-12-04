@@ -300,8 +300,14 @@ far, so you don't need the earlier conversations.
 
 - **Stacking (site.js):**
   - `layoutStacks()` sets each section's sticky `top` to
-    `min(0, innerHeight - height)` (`pinTops`) and records where each section
-    sits in normal flow (`flowTops`).
+    `min(0, viewH - height)` (`pinTops`) and records where each section
+    sits in normal flow (`flowTops`). `viewH` is the small viewport (100svh,
+    measured by a hidden probe; innerHeight where svh is missing), not
+    innerHeight: phones change innerHeight as the address bar hides and
+    shows, which made pinned sections jump while scrolling down.
+  - "Your brand on the bike" builds its first previews only after the
+    section is near (120%) and scrolling has paused for 220 ms, then in an
+    idle moment: doing it mid-scroll stuttered the partners transition.
   - `onFrame()` works out each section's on-screen top from those numbers
     rather than measuring, so the shrink never feeds back into the maths. It
     then sets the `.shade` opacity and the shrink, eased, at 0.08 under 700px

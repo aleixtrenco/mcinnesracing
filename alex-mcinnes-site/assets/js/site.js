@@ -447,8 +447,23 @@
   // A section pins once its end reaches the bottom of the screen. Pinned
   // sections report their pinned position, so also record where each one
   // sits in the normal page flow for links and the navigation.
+  // Phones hide and show their address bar as you scroll, which changes
+  // innerHeight by up to ~100px. Pinning against that made every pinned
+  // section jump once the bar moved, so pin against the small viewport
+  // (100svh: the height with the bars showing), which never changes while
+  // scrolling. Browsers without svh fall back to innerHeight.
+  const vhProbe = document.createElement("div");
+  vhProbe.setAttribute("aria-hidden", "true");
+  vhProbe.style.cssText = "position:absolute;top:0;left:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none";
+  document.body.append(vhProbe);
+  let viewH = window.innerHeight;
+  const stableHeight = () => {
+    const h = vhProbe.offsetHeight;
+    return h > 0 ? Math.min(h, window.innerHeight) : window.innerHeight;
+  };
+
   function layoutStacks() {
-    const vh = window.innerHeight;
+    const vh = viewH = stableHeight();
     pinTops = stacks.map((section) => {
       const top = Math.min(0, vh - section.offsetHeight);
       section.style.top = `${top}px`;
@@ -488,7 +503,7 @@
     if (presenting) return;
     updateNavCurrent();
     const motion = motionOK();
-    const vh = window.innerHeight;
+    const vh = viewH;
     const y = window.scrollY;
     // How far a fully covered section shrinks back: more on narrow screens,
     // where the same share of the width is only a few pixels.
@@ -1275,13 +1290,29 @@
       const checked = $('input[name="tier"]:checked', section);
       setTier(checked ? checked.value : "platinum");
     }
+    // Building the first previews takes the main thread for a moment, which
+    // stuttered the section transition above it. So once the section is near,
+    // wait for a pause in scrolling (and an idle moment) before starting.
+    function startWhenStill() {
+      let timer = 0;
+      const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1));
+      const wait = () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          window.removeEventListener("scroll", wait);
+          idle(() => start(), { timeout: 600 });
+        }, 220);
+      };
+      window.addEventListener("scroll", wait, { passive: true });
+      wait();
+    }
     if ("IntersectionObserver" in window) {
       const io = new IntersectionObserver((entries) => {
         if (entries.some((e) => e.isIntersecting)) {
           io.disconnect();
-          start();
+          startWhenStill();
         }
-      }, { rootMargin: "60% 0px" });
+      }, { rootMargin: "120% 0px" });
       io.observe(section);
     } else {
       start();
