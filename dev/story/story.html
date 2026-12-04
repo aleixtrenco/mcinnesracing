@@ -4,9 +4,10 @@
   calls seek(t) for every frame and screenshots it with a transparent
   background; ffmpeg lays the frames over the riding clip.
   Timeline (seconds):
-    0.2  brand (21 + MC INNES RACING) slides in, top left
     0.5  ALEX McINNES races in, letter by letter, with its speed trail
     1.7  gold tab "2026 FIM Baja World Champion" slides in, shine at 2.8
+    3.9  "A world champion made in the UAE" with the flag (after the close wheelie)
+    All footage text stays in the band from 270 to 790 px, above the rider.
     5.9  name and tab race off to the right
     6.4  NEXT tag, DAKAR RALLY 2027, trip meter 09 / 23 / JAN 2027,
          Portugal to Morocco route line
@@ -32,7 +33,7 @@ body { position: relative; color: var(--plate); font-family: "Archivo", sans-ser
 .display { font-family: "Saira", sans-serif; font-style: italic; font-weight: 900; text-transform: uppercase; line-height: .86; }
 
 /* Shade at the top so white type reads on bright sand. */
-.wash { background: linear-gradient(180deg, rgb(13 10 7 / .62) 0%, rgb(13 10 7 / .42) 28%, rgb(13 10 7 / 0) 52%); }
+.wash { background: linear-gradient(180deg, rgb(13 10 7 / .62) 0%, rgb(13 10 7 / .4) 24%, rgb(13 10 7 / 0) 42%); }
 
 /* Brand: race number then the logo, as on the site's top bar. */
 .brand { position: absolute; left: 72px; top: 262px; display: flex; align-items: center; gap: 18px; }
@@ -42,7 +43,7 @@ body { position: relative; color: var(--plate); font-family: "Archivo", sans-ser
 .brand .logo { width: 238px; height: 62px; }
 
 /* Name */
-.name { position: absolute; left: 64px; top: 360px; font-size: 300px; font-stretch: 62.5%; letter-spacing: -.005em; text-transform: none; }
+.name { position: absolute; left: 60px; top: 282px; font-size: 225px; font-stretch: 62.5%; letter-spacing: -.005em; text-transform: none; }
 .name .line { position: relative; display: block; white-space: nowrap; }
 .name .ch { display: inline-block; will-change: transform; }
 .echo { position: absolute; left: 0; top: 0; white-space: nowrap; color: transparent; -webkit-text-stroke: 2.5px rgb(246 243 238 / .42); }
@@ -53,29 +54,29 @@ body { position: relative; color: var(--plate); font-family: "Archivo", sans-ser
 .champ { position: absolute; isolation: isolate; width: fit-content; padding: .42em .95em .4em .85em; font-family: "Saira"; font-style: italic; font-weight: 900; font-stretch: 85%; line-height: 1; letter-spacing: .035em; text-transform: uppercase; white-space: nowrap; }
 .champ::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(13 10 7 / .84); box-shadow: inset .22em 0 0 var(--gold), 0 .3em 1.2em rgb(13 10 7 / .3); transform: skewX(-14deg); }
 .champ span { display: inline-block; padding-right: .1em; color: var(--gold); background: var(--gold-metal) 0 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-#champ1 { left: 82px; top: 900px; font-size: 56px; }
+#champ1 { left: 78px; top: 494px; font-size: 46px; }
 /* "A world champion made in the UAE", with the flag, under the gold tab. */
-.uae { position: absolute; left: 70px; top: 1002px; display: flex; align-items: center; gap: 20px; padding: 14px 30px 12px 24px; isolation: isolate; font-family: "Saira"; font-style: italic; font-weight: 900; font-stretch: 85%; font-size: 46px; line-height: 1; letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; }
+.uae { position: absolute; left: 66px; top: 596px; display: flex; align-items: center; gap: 20px; padding: 14px 30px 12px 24px; isolation: isolate; font-family: "Saira"; font-style: italic; font-weight: 900; font-stretch: 85%; font-size: 40px; line-height: 1; letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; }
 .uae::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(246 243 238 / .94); transform: skewX(-14deg); box-shadow: 0 .3em 1.2em rgb(13 10 7 / .3); }
 .uae { color: var(--ink); }
-.uae svg { flex: none; transform: skewX(-8deg); box-shadow: 0 0 0 2px rgb(28 22 17 / .15); }
+.uae svg { flex: none; width: 52px; height: 26px; transform: skewX(-8deg); box-shadow: 0 0 0 2px rgb(28 22 17 / .15); }
 
 /* Dakar block */
-.dakar { position: absolute; left: 72px; top: 384px; width: 936px; }
+.dakar { position: absolute; left: 72px; top: 272px; width: 936px; }
 .tag { position: relative; isolation: isolate; display: inline-block; padding: 12px 30px 10px 26px; font-family: "Saira"; font-style: italic; font-weight: 900; font-size: 44px; letter-spacing: .08em; text-transform: uppercase; line-height: 1; }
 .tag::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--red); transform: skewX(-14deg); }
-.dk-title { margin-top: 26px; font-size: 236px; font-stretch: 70%; text-shadow: 0 6px 40px rgb(13 10 7 / .35); }
+.dk-title { margin-top: 18px; font-size: 160px; font-stretch: 70%; text-shadow: 0 6px 40px rgb(13 10 7 / .35); }
 .dk-title .yr { color: var(--red-bright); }
 .dk-title .row { display: block; white-space: nowrap; }
-.tripmeter { display: flex; gap: 14px; width: fit-content; margin-top: 40px; padding: 14px; border: 1px solid rgb(246 243 238 / .12); border-radius: 10px; background: #0C0907; box-shadow: inset 0 2px 12px rgb(0 0 0 / .7), 0 30px 60px -30px rgb(0 0 0 / .9); perspective: 600px; }
-.tm-cell { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 196px; padding: 16px 24px 14px; border-radius: 6px; background: linear-gradient(#1C1611, #110D0A); box-shadow: inset 0 0 0 1px rgb(246 243 238 / .06); transform-origin: 50% 0; }
-.tm-digits { color: var(--red-bright); font-family: "Saira"; font-style: italic; font-weight: 900; font-stretch: 90%; font-size: 116px; line-height: .9; font-variant-numeric: tabular-nums; text-shadow: 0 0 20px rgb(229 72 61 / .45); }
-.tm-label { color: rgb(246 243 238 / .72); font-size: 24px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
-.route { position: relative; margin-top: 44px; height: 120px; }
+.tripmeter { display: flex; gap: 10px; width: fit-content; margin-top: 20px; padding: 10px; border: 1px solid rgb(246 243 238 / .12); border-radius: 10px; background: #0C0907; box-shadow: inset 0 2px 12px rgb(0 0 0 / .7), 0 30px 60px -30px rgb(0 0 0 / .9); perspective: 600px; }
+.tm-cell { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 150px; padding: 12px 18px 10px; border-radius: 6px; background: linear-gradient(#1C1611, #110D0A); box-shadow: inset 0 0 0 1px rgb(246 243 238 / .06); transform-origin: 50% 0; }
+.tm-digits { color: var(--red-bright); font-family: "Saira"; font-style: italic; font-weight: 900; font-stretch: 90%; font-size: 82px; line-height: .9; font-variant-numeric: tabular-nums; text-shadow: 0 0 20px rgb(229 72 61 / .45); }
+.tm-label { color: rgb(246 243 238 / .72); font-size: 20px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.route { position: relative; margin-top: 22px; height: 56px; }
 .route svg { position: absolute; left: 0; top: 0; overflow: visible; }
-.place { position: absolute; top: 74px; font-family: "Saira"; font-style: italic; font-weight: 900; font-stretch: 90%; font-size: 46px; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; text-shadow: 0 2px 18px rgb(13 10 7 / .6); }
-.place.a { left: 0; }
-.place.b { right: 26px; text-align: right; }
+.place { position: absolute; top: 6px; font-family: "Saira"; font-style: italic; font-weight: 900; font-stretch: 90%; font-size: 44px; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; text-shadow: 0 2px 18px rgb(13 10 7 / .6); }
+.place.a { left: 42px; }
+.place.b { right: 46px; text-align: right; }
 
 /* End card */
 .wipe { overflow: hidden; }
@@ -102,32 +103,30 @@ body { position: relative; color: var(--plate); font-family: "Archivo", sans-ser
 <body>
   <div class="layer wash" id="wash"></div>
 
-  <div class="brand" id="brand"><span class="mask n21"></span><span class="mask logo"></span></div>
 
   <div class="name display" id="name">
-    <span class="line"><span class="echo far">ALEX</span><span class="echo near">ALEX</span><span class="solid"></span></span>
-    <span class="line"><span class="echo far">McINNES</span><span class="echo near">McINNES</span><span class="solid"></span></span>
+    <span class="line"><span class="echo far">ALEX McINNES</span><span class="echo near">ALEX McINNES</span><span class="solid"></span></span>
   </div>
   <div class="champ" id="champ1"><span>2026 FIM Baja World Champion</span></div>
   <div class="uae" id="uae"><svg width="60" height="30" viewBox="0 0 30 15"><rect width="30" height="15" fill="#fff"/><rect width="30" height="5" fill="#00732F"/><rect y="10" width="30" height="5" fill="#000"/><rect width="8" height="15" fill="#FF0000"/></svg>A world champion made in the UAE</div>
 
   <div class="dakar" id="dakar">
     <span class="tag" id="tag">Next</span>
-    <div class="dk-title display" id="dktitle"><span class="row">Dakar</span><span class="row">Rally <span class="yr">2027</span></span></div>
+    <div class="dk-title display" id="dktitle"><span class="row">Dakar Rally <span class="yr">2027</span></span></div>
+    <div class="route" id="route">
+      <svg width="936" height="56" viewBox="0 0 936 56">
+        <defs><clipPath id="routeClip"><rect id="routeRect" x="0" y="-40" width="0" height="160"/></clipPath></defs>
+        <path clip-path="url(#routeClip)" id="routeLine" d="M272 30 C 380 8, 560 52, 668 30" fill="none" stroke="#F6F3EE" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 16"/>
+        <circle id="dotA" cx="16" cy="30" r="14" fill="#E5483D"/>
+        <g id="dotB"><circle cx="916" cy="30" r="15" fill="none" stroke="#F6F3EE" stroke-width="6"/><circle cx="916" cy="30" r="6" fill="#F6F3EE"/></g>
+      </svg>
+      <span class="place a" id="placeA">Portugal</span>
+      <span class="place b" id="placeB">Morocco</span>
+    </div>
     <div class="tripmeter" id="tm">
       <div class="tm-cell"><span class="tm-digits">09</span><span class="tm-label">Start</span></div>
       <div class="tm-cell"><span class="tm-digits">23</span><span class="tm-label">Finish</span></div>
       <div class="tm-cell"><span class="tm-digits">JAN</span><span class="tm-label">2027</span></div>
-    </div>
-    <div class="route" id="route">
-      <svg width="936" height="70" viewBox="0 0 936 70">
-        <defs><clipPath id="routeClip"><rect id="routeRect" x="0" y="-40" width="0" height="160"/></clipPath></defs>
-        <path clip-path="url(#routeClip)" id="routeLine" d="M18 40 C 220 -10, 420 80, 620 30 S 860 20, 900 40" fill="none" stroke="#F6F3EE" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 16"/>
-        <circle id="dotA" cx="18" cy="40" r="15" fill="#E5483D"/>
-        <g id="dotB"><circle cx="900" cy="40" r="17" fill="none" stroke="#F6F3EE" stroke-width="6"/><circle cx="900" cy="40" r="7" fill="#F6F3EE"/></g>
-      </svg>
-      <span class="place a" id="placeA">Portugal</span>
-      <span class="place b" id="placeB">Morocco</span>
     </div>
   </div>
 
@@ -154,7 +153,7 @@ document.querySelectorAll("#name .line").forEach((line, li) => {
   const solid = line.querySelector(".solid");
   [...word].forEach((c, i) => {
     const s = document.createElement("span");
-    s.className = "ch"; s.textContent = c; s.dataset.i = li * 5 + i;
+    s.className = "ch"; s.textContent = c === " " ? "\u00A0" : c; s.dataset.i = i;
     solid.appendChild(s);
   });
 });
@@ -171,10 +170,6 @@ window.seek = function (t) {
   // Top wash: on with the footage, gone under the end card.
   $("#wash").style.opacity = 1;
 
-  // Brand
-  const b = outExpo(p(t, .2, .9));
-  $("#brand").style.opacity = b;
-  $("#brand").style.transform = `translateX(${(1 - b) * -60}px)`;
 
   // Name: letters race in, then race off.
   const off = p(t, 5.9, .55);
@@ -198,9 +193,9 @@ window.seek = function (t) {
   $("#champ1").style.transform = `translateX(${(1 - c) * -80 + cl * 120}px)`;
   const sh = inOut(p(t, 2.8, 2.2));
   $("#champ1 span").style.backgroundPosition = `${100 - sh * 100}% 0`;
-  const u0 = outExpo(p(t, 2.7, .9));
+  const u0 = outExpo(p(t, 3.9, .9));
   const ul = inQuad(p(t, 6.0, .45));
-  $("#uae").style.opacity = clamp((t - 2.7) / .4) * (1 - ul);
+  $("#uae").style.opacity = clamp((t - 3.9) / .4) * (1 - ul);
   $("#uae").style.transform = `translateX(${(1 - u0) * -80 + ul * 120}px)`;
 
   // Dakar
@@ -212,22 +207,22 @@ window.seek = function (t) {
   $("#dktitle").style.opacity = clamp((t - d0 - .15) / .4);
   $("#dktitle").style.transform = `translateX(${(1 - dt) * -.35}em) skewX(${(1 - dt) * 14}deg)`;
   $$(".tm-cell").forEach((el, i) => {
-    const a = d0 + .9 + i * .14;
+    const a = d0 + 1.6 + i * .14;
     const k = outExpo(p(t, a, .9));
     el.style.opacity = clamp((t - a) / .5);
     el.style.transform = `rotateX(${(1 - k) * 70}deg)`;
   });
-  const tmBox = clamp((t - d0 - .8) / .4);
+  const tmBox = clamp((t - d0 - 1.5) / .4);
   $("#tm").style.opacity = tmBox;
-  const r = inOut(p(t, d0 + 1.9, 1.6));
-  $("#routeRect").setAttribute("width", 20 + r * 900);
-  $("#dotA").style.opacity = clamp((t - d0 - 1.8) / .3);
-  $("#placeA").style.opacity = clamp((t - d0 - 1.9) / .4);
-  $("#dotB").style.opacity = clamp((t - d0 - 3.4) / .3);
-  const pb = outExpo(p(t, d0 + 3.4, .7));
-  $("#placeB").style.opacity = clamp((t - d0 - 3.4) / .4);
+  const r = inOut(p(t, d0 + 1.0, 1.3));
+  $("#routeRect").setAttribute("width", 272 + r * 400);
+  $("#dotA").style.opacity = clamp((t - d0 - .8) / .3);
+  $("#placeA").style.opacity = clamp((t - d0 - .85) / .4);
+  $("#dotB").style.opacity = clamp((t - d0 - 2.3) / .3);
+  const pb = outExpo(p(t, d0 + 2.3, .7));
+  $("#placeB").style.opacity = clamp((t - d0 - 2.3) / .4);
   $("#placeB").style.transform = `translateX(${(1 - pb) * -40}px)`;
-  $("#dotB").style.transform = `scale(${.6 + .4 * pb})`; $("#dotB").style.transformOrigin = "900px 40px";
+  $("#dotB").style.transform = `scale(${.6 + .4 * pb})`; $("#dotB").style.transformOrigin = "916px 30px";
   $("#dakar").style.visibility = t < d0 ? "hidden" : "visible";
 
   // Wipe to the end card
