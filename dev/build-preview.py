@@ -39,6 +39,8 @@ PREVIEW = {
     "portrait": ("portrait-720.webp", None),
     "rocks": ("rocks-1440.webp", "rocks-tall-960.webp"),
     "contact": ("contact-1920.webp", "contact-tall-960.webp"),
+    "podium": ("podium-960.webp", None),
+    "interview": ("interview-720.webp", None),
 }
 # The hero slideshow keeps a wide photo and the square phone crop of each slide.
 SLIDE_WIDE = {"camel": "camel-1280.webp"}

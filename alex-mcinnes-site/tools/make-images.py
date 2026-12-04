@@ -3,22 +3,26 @@
 
 Usage (from the site folder):
     pip install Pillow          # once; needs Pillow 11.2+ for AVIF
-    python3 tools/make-images.py
+    python3 tools/make-images.py            # every photo
+    python3 tools/make-images.py podium     # only the photos named
 
 Drop a new original into source-images/ with the same name (hero.jpg,
 helmet.jpg, dust.jpg, portrait.jpg, contact.jpg, camel.jpg, dune-run.jpg,
-rocks.jpg, reel-poster.jpg) and run the script again. It writes AVIF, WebP
+rocks.jpg, reel-poster.jpg, podium.jpg, interview.jpg) and run the script
+again. It writes AVIF, WebP
 and JPEG files at several widths into assets/img/, regenerates the social
 share image, and refreshes the blurred placeholders inlined in index.html.
 
 If a new photo frames the rider differently, adjust its "focal" point below:
 (0, 0) is the top-left corner, (1, 1) the bottom-right. Mobile crops are cut
-around that point.
+around that point. A "ratio" crops the photo itself (width / height) around
+its focal point before any size is made.
 """
 
 import base64
 import io
 import re
+import sys
 from pathlib import Path
 
 from PIL import Image, ImageOps
@@ -54,6 +58,11 @@ IMAGES = {
     # Sand and rock from above: the night-graded backdrop for the Dakar
     # countdown and a hero slide.
     "rocks": {"focal": (0.36, 0.72), "wide": [960, 1440, 1920], "tall": [640, 960, 1280], "square": 0.45},
+    # On the top step, Junior class win at the Abu Dhabi Desert Challenge 2026,
+    # cut to the podium and the results screen: "Made in the UAE".
+    "podium": {"focal": (0.5, 0.3), "ratio": 2.2, "wide": [640, 960, 1440]},
+    # A TV interview at the finish: "On screen and in print".
+    "interview": {"focal": (0.56, 0.45), "ratio": 4 / 3, "wide": [480, 720, 1040]},
 }
 SQUARE = [480, 720, 960]
 TALL_RATIO = 4 / 5
@@ -97,13 +106,26 @@ def placeholder(im):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
+    only = set(sys.argv[1:])
+    unknown = only - IMAGES.keys()
+    if unknown:
+        sys.exit(f"unknown photo: {', '.join(sorted(unknown))}")
     lqip = {}
+    if only and INDEX.exists():
+        # Keep the placeholders of the photos not rebuilt this time.
+        old = re.search(r"<style id=\"lqip\">.*?</style>", INDEX.read_text(encoding="utf-8"), flags=re.S)
+        if old:
+            lqip = dict(re.findall(r"--lqip-([\w-]+): url\(([^)]*)\);", old.group(0)))
     for name, cfg in IMAGES.items():
+        if only and name not in only:
+            continue
         path = next((p for p in SRC.glob(f"{name}.*") if p.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff"}), None)
         if not path:
             print(f"skip {name}: no source-images/{name}.jpg")
             continue
         im = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
+        if "ratio" in cfg:
+            im = crop_to_ratio(im, cfg["ratio"], cfg["focal"])
         print(name, "wide", save_set(im, name, cfg["wide"]))
         lqip[name] = placeholder(im)
         if "tall" in cfg:

@@ -999,6 +999,16 @@ html:not(.js) .hero-slide { visibility: visible; }
 .motion .contact-media img { transform: scale(1.12); transition: transform 1.6s var(--ease-out); }
 .motion .contact-media.is-in picture { clip-path: inset(0); }
 .motion .contact-media.is-in img { transform: none; }
+.motion .sec-photo picture { clip-path: inset(100% 0 0 0); transition: clip-path 1.2s var(--ease-out); }
+.motion .sec-photo img { transform: scale(1.12); transition: transform 1.6s var(--ease-out); }
+.motion .sec-photo.is-in picture { clip-path: inset(0); }
+.motion .sec-photo.is-in img { transform: none; }
+
+/* Photos placed beside a section's opening words (the podium, the interview). */
+.sec-photo { margin: 0; }
+.sec-photo picture { display: block; overflow: hidden; }
+.sec-photo img { display: block; width: 100%; height: auto; background: #3A0D0A center / cover; }
+.sec-photo figcaption { margin-top: .65rem; font-size: .875rem; font-weight: 600; line-height: 1.35; }
 
 @media (min-width: 960px) {
   .rider-grid {
@@ -1174,6 +1184,18 @@ html:not(.js) .hero-slide { visibility: visible; }
    the flag's black band. */
 .uae .title::before { background: linear-gradient(90deg, #FF0000 0 30%, #00843D 30% 65%, var(--plate) 65%); }
 .uae-head { max-width: 46rem; }
+.uae-photo { margin-top: clamp(2rem, 4vw, 2.75rem); }
+.uae-photo img { aspect-ratio: 1440 / 654; background-image: var(--lqip-podium, none); }
+.uae-photo figcaption { color: var(--on-night-2); }
+@media (min-width: 1024px) {
+  .uae-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: end;
+  }
+  .uae-photo { margin-top: 0; }
+}
 .uae-head .lede { max-width: 40ch; margin-top: clamp(1rem, 2vw, 1.5rem); color: var(--on-night-2); }
 .uae-tag {
   display: flex;
@@ -1454,6 +1476,9 @@ html:not(.js) .hero-slide { visibility: visible; }
 .coverage { overflow: hidden; }
 .cov-head { display: grid; gap: 1.25rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
 .cov-head .lede { max-width: 40ch; }
+.cov-photo { margin-top: .75rem; }
+.cov-photo img { aspect-ratio: 4 / 3; background-image: var(--lqip-interview, none); }
+.cov-photo figcaption { color: var(--ink-2); }
 .coverage h3 {
   margin-bottom: 1rem;
   color: var(--ink-2);
@@ -1587,7 +1612,15 @@ html:not(.js) .hero-slide { visibility: visible; }
   .stamps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (min-width: 960px) {
-  .cov-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: last baseline; }
+  .cov-head {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(3rem, 6vw, 6rem);
+    align-items: start;
+  }
+  .cov-head .title { grid-column: 1; }
+  .cov-head .lede { grid-column: 1; }
+  .cov-photo { grid-column: 2; grid-row: 1 / 3; margin-top: 0; }
 }
 
 /* ---------- partners ---------- */
@@ -1927,6 +1960,7 @@ html:not(.js) [data-livery="download"] { display: none; }
 }
 .ev-rounds-empty { display: none; }
 .ev-note { max-width: 44ch; color: var(--ink-2); }
+.ev-won { color: var(--red); font-weight: 750; }
 
 .dots { display: inline-flex; gap: .3rem; }
 .dots i { display: block; width: .625rem; height: .625rem; border-radius: 50%; background: var(--ink); }
@@ -2321,6 +2355,22 @@ html.presenting {
 .presenting .uae-pillar h3 { font-size: 1.1rem; }
 .presenting .uae-pillar p { font-size: .9rem; line-height: 1.45; }
 .presenting .uae-cta { display: none; }
+/* The podium photo sits beside the title and lede, cut to their height. */
+.presenting .uae-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: end;
+}
+.presenting .uae-top .uae-head { display: block; }
+.presenting .uae-top .uae-head .lede { margin-top: .9rem; }
+.presenting .uae-photo { margin: 0; }
+.presenting .uae-photo img { aspect-ratio: auto; height: 12.5rem; object-fit: cover; object-position: 50% 35%; }
+.presenting .uae-photo figcaption { display: none; }
+/* The interview photo, cut to the height of the title and lede. */
+.presenting .cov-head { grid-template-rows: auto auto; }
+.presenting .cov-photo img { aspect-ratio: auto; height: 9.5rem; object-fit: cover; object-position: 60% 30%; }
+.presenting .cov-photo figcaption { display: none; }
 .presenting .rc-head { padding-bottom: 1rem; }
 .presenting .rc-stats div { padding-block: .9rem; }
 .presenting .rc-facts { margin-top: .75rem; gap: .25rem; }
@@ -2415,7 +2465,8 @@ html.presenting {
     html:not(.js) .reel,
     html:not(.js) .uae-board li,
     html:not(.js) .uae-pillar,
-    html:not(.js) .contact-media {
+    html:not(.js) .contact-media,
+    html:not(.js) .sec-photo {
       animation: nojs-rise linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 80%;
@@ -2477,6 +2528,8 @@ html.motion:not(.js-ok) .uae-board li,
 html.motion:not(.js-ok) .uae-pillar,
 html.motion:not(.js-ok) .contact-media picture,
 html.motion:not(.js-ok) .contact-media img,
+html.motion:not(.js-ok) .sec-photo picture,
+html.motion:not(.js-ok) .sec-photo img,
 html.motion:not(.js-ok) .reel-frame {
   animation: settle 0s 2.5s forwards;
 }

@@ -80,6 +80,8 @@ far, so you don't need the earlier conversations.
 - **Road to Dakar:** a rally roadbook, one numbered box per season with tulip
   route diagrams that draw themselves. It carries the Dakar logo.
 - **Media page ("On screen and in print"):**
+  - the TV interview photo (`interview.jpg`, ADDC 2026) beside the title and
+    lede; presenter mode cuts it to their height
   - broadcaster logos
   - a skewed news-outlet ticker
   - rubber-stamp event badges
@@ -186,16 +188,28 @@ far, so you don't need the earlier conversations.
   person's feedback the user passed on: brands care that he's a winner ("first
   in many championships"), the Emirati element was missing, show his love for
   the UAE and giving back, a "safe pitch for UAE owned companies".
-  - The lede is "Raised in the UAE and racing out of Dubai, Alex has finished
-    on the podium every season from 2022 to 2025" (from the roadbook), so it
-    doesn't repeat the rider profile's Dubai lines just above it.
+  - The lede: "Raised in the UAE and racing out of Dubai, Alex has finished
+    on the podium every season since 2022, and in 2026 he became Baja world
+    champion", so it doesn't repeat the rider profile's Dubai lines.
   - An Arabic line "من الإمارات إلى داكار" with the UAE flag, the title "A
-    winner made in the UAE", a results board (P1 UAE and Qatar national
-    titles 2025, P1 FIM Bajas World Cup round win in Saudi Arabia 2025, P2
-    vice world champion 2022 and 2024, record: youngest-ever Abu Dhabi Desert
-    Challenge finisher 2022; all from the deck via the roadbook), three
+    world champion made in the UAE", the podium photo (`podium.jpg`, cut to
+    2.2:1; beside the head from 1024px, under it on phones), a results board
+    of five (P1 FIM Bajas World Cup champion 2026 with wins at the Dubai and
+    Qatar International Bajas, P1 Junior class winner Abu Dhabi Desert
+    Challenge 2026, P1 UAE and Qatar national champion 2025, P2 vice world
+    champion 2022 and 2024, record: youngest-ever ADDC finisher 2022), three
     pillars (raised in the UAE, a safe choice for UAE brands, giving back) and
-    "Partner with a UAE champion".
+    "Partner with a world champion".
+  - **2026 results (from the user, December 2026, not the deck):** FIM Bajas
+    World Cup champion 2026; won the Dubai and Qatar International Bajas
+    (World Cup rounds); won the **Junior class** at the Abu Dhabi Desert
+    Challenge 2026 (the podium screen says JUNIOR: always name the class).
+    They appear in the title, description, JSON-LD, hero lede, rider card
+    (highlight row), UAE board, 2026 roadbook box ("Comeback to world
+    champion"), Why partner and the season list. Instagram: 9,249.
+  - The user's other new photos (riding under the clouds, dune jump, bike on
+    stage) are in `source/photos-2026/` as hero slideshow candidates: ask
+    before swapping a slide.
   - The title slash uses the flag's red, green and white.
   - The "Giving back" activities (rider days, school visits, talks on coming
     back from injury) are proposals written for this pitch, not facts from

@@ -53,9 +53,10 @@ deck's email address). If it goes somewhere else, replace that address in
 2. **Rider profile:** Alex's story, from the north of Scotland, where
    professional rally-raid riders almost never come from, to growing up in
    Dubai, beside a rider card (race plate, flags, key numbers, titles).
-3. **A winner made in the UAE:** the Emirati angle for UAE sponsors. An Arabic
-   line ("From the Emirates to Dakar"), Alex's wins as a results board (P1,
-   P2, record), and three points: raised in the UAE, a safe choice for UAE
+3. **A world champion made in the UAE:** the Emirati angle for UAE sponsors.
+   An Arabic line ("From the Emirates to Dakar"), the photo of Alex on the top
+   step in Abu Dhabi, his wins as a results board (P1, P2, record), and three
+   points: raised in the UAE, a safe choice for UAE
    brands, and giving back.
 4. **The road to Dakar:** the career as a rally roadbook, one box per season,
    with the Dakar logo.
@@ -169,7 +170,8 @@ The hero slideshow, in order:
 2. Install Pillow once (`pip install Pillow`), then run:
 
    ```bash
-   python3 tools/make-images.py
+   python3 tools/make-images.py            # every photo
+   python3 tools/make-images.py podium     # or only the photos named
    ```
 
 This writes every size in AVIF, WebP and JPEG, the social share image
@@ -286,7 +288,8 @@ All copy is in `index.html`, in page order. Things that will need updating:
   for example `data-count="5646621"`.
 - **Age:** the rider card shows 22. Update it on Alex's birthday.
 - **New results:** add them to the roadbook box for the season and, if it's a
-  win or a title, to the results board in "A winner made in the UAE".
+  win or a title, to the results board in "A world champion made in the
+  UAE". The board has five places; on laptops they sit side by side.
 - **The Arabic line:** "من الإمارات إلى داكار" ("From the Emirates to Dakar").
   Its font is cut down to just those letters, so if you change the words,
   rebuild the font with the command in `dev/README.md` (or ask Claude to).
