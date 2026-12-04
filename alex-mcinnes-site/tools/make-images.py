@@ -61,8 +61,9 @@ IMAGES = {
     # On the top step, Junior class win at the Abu Dhabi Desert Challenge 2026,
     # cut to the podium and the results screen: "Made in the UAE".
     "podium": {"focal": (0.5, 0.3), "ratio": 2.2, "wide": [640, 960, 1440]},
-    # A TV interview at the finish: "On screen and in print".
-    "interview": {"focal": (0.56, 0.45), "ratio": 4 / 3, "wide": [480, 720, 1040]},
+    # A TV crew interviewing Alex in the dunes at the Abu Dhabi Desert
+    # Challenge 2026: "On screen and in print".
+    "interview": {"focal": (0.5, 0.45), "ratio": 4 / 3, "wide": [480, 720, 1040]},
 }
 SQUARE = [480, 720, 960]
 TALL_RATIO = 4 / 5

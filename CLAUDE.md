@@ -83,7 +83,9 @@ far, so you don't need the earlier conversations.
 - **Road to Dakar:** a rally roadbook, one numbered box per season with tulip
   route diagrams that draw themselves. It carries the Dakar logo.
 - **Media page ("On screen and in print"):**
-  - the TV interview photo (`interview.jpg`, ADDC 2026) beside the title and
+  - the TV interview photo (`interview.jpg`: Alex, the interviewer and the
+    camera crew in the dunes, ADDC 2026; the earlier close-up is kept as
+    `source/photos-2026/tv-interview.jpg`) beside the title and
     lede; presenter mode cuts it to their height
   - broadcaster logos
   - a skewed news-outlet ticker

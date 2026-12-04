@@ -2440,7 +2440,7 @@ html.presenting {
 .presenting .uae-photo figcaption { display: none; }
 /* The interview photo, cut to the height of the title and lede. */
 .presenting .cov-head { grid-template-rows: auto auto; }
-.presenting .cov-photo img { aspect-ratio: auto; height: 9.5rem; object-fit: cover; object-position: 60% 30%; }
+.presenting .cov-photo img { aspect-ratio: auto; height: 9.5rem; object-fit: cover; object-position: 50% 28%; }
 .presenting .cov-photo figcaption { display: none; }
 .presenting .rc-head { padding-bottom: 1rem; }
 .presenting .rc-stats div { padding-block: .9rem; }
