@@ -78,3 +78,14 @@ f = subset.load_font("source/fonts/noto-kufi-arabic-900.woff2", o)
 s = subset.Subsetter(o); s.populate(text="من الإمارات إلى داكار "); s.subset(f)
 subset.save_font(f, "alex-mcinnes-site/assets/fonts/noto-kufi-arabic-tagline.woff2", o)'
 ```
+
+## Instagram story (December 2026)
+
+`dev/story/story.html` is the animated overlay (world title, Dakar 2027, end
+card with mcinnesracing.com and room for the link sticker); `dev/story/render.js`
+screenshots it frame by frame and lays it over `source/video/story-clip-2026-12.mp4`:
+
+```bash
+node dev/story/render.js                 # -> dev/story/out/alex-mcinnes-story.mp4 (1080×1920, 19.5 s, silent)
+node dev/story/render.js --stills 3,8,15 # quick PNG checks of single moments
+```
