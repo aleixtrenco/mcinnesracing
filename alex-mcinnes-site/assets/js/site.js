@@ -115,7 +115,7 @@
     function place(slide) {
       if (!onPhoto.matches || !slide.dataset.name) return;
       const box = slide.getBoundingClientRect();
-      const words = $$(".slide-name .hero-name-art .word", slide);
+      const words = $$(".slide-name .hero-name-art .word, .slide-name .hero-champ", slide);
       if (!box.width || !box.height || !words.length) return;
       const subjects = subjectsIn(slide, box);
       const pad = box.width * 0.012;

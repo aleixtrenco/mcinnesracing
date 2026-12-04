@@ -116,6 +116,14 @@ far, so you don't need the earlier conversations.
     readable. The name races in again with each photo and the old one races
     off. The static classes in index.html are the laptop choices, for
     browsers without scripts.
+  - Gold world title (the user asked, December 2026): "2026 FIM Baja World
+    Champion" (their wording) under the name, in metallic gold Saira on a
+    dark skewed tab with a gold edge (`.hero-champ`), in every slide's
+    name and on the phone band (screen-reader only from 700px). It slides
+    in after the name and a shine runs across it; `place()` measures it with
+    the name. Gold tokens: `--gold` on dark, `--gold-deep` on light; also on
+    the rider card's world-title row, the board's first place and the 2026
+    roadbook box. Gold is only for the world title.
   - Phones (under 700px): the photo, then the big two-line name on the dark
     band, as on the original phone design (on a narrow photo it would cover
     the rider). The words, buttons and countdown sit on a slim dark band
