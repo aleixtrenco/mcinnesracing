@@ -5,10 +5,11 @@
 (() => {
   "use strict";
 
-  /* Dakar 2027 runs 1 to 15 January in Saudi Arabia (UTC+3). Change these if
-     the organisers move the dates, and update the matching text in index.html. */
-  const DAKAR_START = new Date("2027-01-01T00:00:00+03:00");
-  const DAKAR_END = new Date("2027-01-16T00:00:00+03:00");
+  /* Dakar 2027 runs 9 to 23 January, from a prologue in Portugal (UTC) to the
+     finish in Marrakech, Morocco (UTC+1). Change these if the organisers move
+     the dates, and update the matching text in index.html. */
+  const DAKAR_START = new Date("2027-01-09T00:00:00Z");
+  const DAKAR_END = new Date("2027-01-24T00:00:00+01:00");
 
   const root = document.documentElement;
   root.classList.add("js-ok");
@@ -578,9 +579,9 @@
 
     const short = $('[data-countdown="short"]');
     if (short) {
-      if (before && days >= 1) short.innerHTML = `<b>${days}</b> ${unit} to the Dakar start on 1 January 2027`;
+      if (before && days >= 1) short.innerHTML = `<b>${days}</b> ${unit} to the Dakar start on 9 January 2027`;
       else if (before) short.innerHTML = "<b>Under a day</b> to the Dakar start";
-      else if (during) short.innerHTML = "<b>Racing now:</b> Dakar 2027 runs until 15 January";
+      else if (during) short.innerHTML = "<b>Racing now:</b> Dakar 2027 runs until 23 January";
     }
 
     const meter = $('[data-countdown="meter"]');

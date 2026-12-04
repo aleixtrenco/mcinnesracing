@@ -10,8 +10,9 @@ far, so you don't need the earlier conversations.
   also works as a click-through presentation (presenter mode).
 - **Content source:** `source/2026_Pitch_Deck.pdf` (January 2026 deck). Use
   facts from the deck only. Don't invent results, numbers or quotes.
-- **Goal:** win sponsors, aimed at the Dakar Rally 2027 (1 to 15 January 2027,
-  Saudi Arabia).
+- **Goal:** win sponsors, aimed at the Dakar Rally 2027 (9 to 23 January 2027,
+  prologue in Loulé, Portugal, then Morocco to the finish in Marrakech; moved
+  from Saudi Arabia by the organisers in October 2026).
 - **Quality bar:** the brief was "a website worth $10k" with elegant animation
   that loads well on any device.
 - **Repository:** https://github.com/aleixtrenco/mcinnesracing holds the whole
@@ -66,7 +67,9 @@ far, so you don't need the earlier conversations.
   professional rally-raid rider; very few Scottish athletes have ever taken
   part in the Dakar, let alone finished it; living in Dubai since 2006, from
   early childhood, shaped him into the athlete he is; the goal is to be the
-  first Scottish rider to finish the Dakar in Saudi Arabia (deck). Written in
+  first Scottish rider to finish the Dakar in Saudi Arabia (deck; since the
+  move to Morocco the site says "join the very few Scottish riders ever to
+  finish the Dakar", which the user can sharpen if they know more). Written in
   the third person like the rest of the site. The rider card beside it stays
   as it is ("keep the key info table").
 - **Rider card:** a dark race-licence-style card with plate, flags, key
@@ -363,7 +366,7 @@ far, so you don't need the earlier conversations.
      - a downloadable media kit
      - an Arabic version
      - a live Dakar tracker in January
-- **After the rally:** after 16 January 2027 the trip meter hides by itself,
+- **After the rally:** after 23 January 2027 the trip meter hides by itself,
   and the season content needs a refresh.
 
 ## Checking your work
