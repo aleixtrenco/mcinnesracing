@@ -486,6 +486,28 @@ main > .stack + .stack { box-shadow: 0 -1.25rem 2.5rem -1rem rgb(13 10 7 / .45);
   opacity: 0;
   pointer-events: none;
 }
+/* Its own layer, so changing its opacity while scrolling never repaints the
+   section under it (a phone section can be 2,000px tall). */
+.js .shade { will-change: opacity; }
+/* Browsers with scroll-driven animations: the cover runs on the scroll
+   thread (site.js names a view timeline on each next section). It runs while
+   the next section's top travels from the bottom of the screen to the top,
+   eased like the script's version (1 - (1 - p)^2). */
+.css-cover .has-cover > .shade {
+  animation: cover-shade linear both;
+  animation-range: entry 0% entry 100%;
+}
+.motion.css-cover .stack.has-cover {
+  animation: cover-shrink linear both;
+  animation-range: entry 0% entry 100%;
+}
+@keyframes cover-shade { from { opacity: 0; } to { opacity: .65; } }
+@keyframes cover-shrink {
+  from { transform: none; animation-timing-function: cubic-bezier(.5, 1, .89, 1); }
+  to { transform: scale(calc(1 - var(--recede))); }
+}
+:root { --recede: .06; }
+@media (max-width: 699.98px) { :root { --recede: .08; } }
 
 /* ---------- hero ---------- */
 

@@ -21,6 +21,7 @@ The checks below open http://127.0.0.1:8123/.
 | `node dev/stack-modes.js dev/out/stack motion` | Stacking on a phone: the covered section must hold still while the next slides over. Modes: `motion`, `calm` (reduced motion), `nojs` (scripts stripped). Add `1440 900` for desktop. |
 | `node dev/present.js http://127.0.0.1:8123/ dev/out/present 1280 720` | Steps through all 18 presenter stops, screenshots each one and reports any that don't fit. It opens the site with `?team`, which shows the Present button. |
 | `node dev/links.js dev/out` | The logo, nav links and back button land on the right section |
+| `node dev/fast-scroll.js` | Flings a phone (CPU slowed 4×) down and up the page twice; reports slow frames and layout and style work |
 | `node dev/overflow.js` | No sideways scrolling at 390, 768, 820 and 1024 px |
 | `node dev/checks.js http://127.0.0.1:8123/ dev/out` | Reduced motion, no JavaScript, first-load weight, LCP, CLS, headings, alt text, touch targets |
 | `node dev/livery.js dev/out/livery source/partner-logos/ebc.png` | "Your brand on the bike": every level and view, with the stand-in and then with the given logo, plus the downloaded preview sheet |

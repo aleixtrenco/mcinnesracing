@@ -319,12 +319,33 @@
     requestAnimationFrame(tick);
   }
 
+  // How fast the page is scrolling, in px per ms, from the last few events.
+  let scrollSpeed = 0;
+  let lastScroll = { y: window.scrollY, t: performance.now() };
+  window.addEventListener("scroll", () => {
+    const now = performance.now();
+    const dt = Math.max(1, now - lastScroll.t);
+    const v = Math.abs(window.scrollY - lastScroll.y) / dt;
+    scrollSpeed = dt > 120 ? v : scrollSpeed * 0.5 + v * 0.5;
+    lastScroll = { y: window.scrollY, t: now };
+  }, { passive: true });
+  const flinging = () => performance.now() - lastScroll.t < 120 && scrollSpeed > 3;
+
   if ("IntersectionObserver" in window) {
     const revealer = new IntersectionObserver((entries) => {
+      const fast = flinging();
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         entry.target.classList.add("is-in");
         revealer.unobserve(entry.target);
+        // Flung past at speed: show it as it ends up rather than starting a
+        // wipe or fade that would only be half done as it flies by. A dozen
+        // of those at once is what made fast scrolling stutter.
+        if (fast && entry.target.getAnimations) {
+          for (const anim of entry.target.getAnimations({ subtree: true })) {
+            if (Number.isFinite(anim.effect.getComputedTiming().endTime)) anim.finish();
+          }
+        }
       }
     }, { rootMargin: "0px 0px -12% 0px", threshold: 0.15 });
     $$("[data-reveal], .title").forEach((el) => revealer.observe(el));
@@ -444,6 +465,29 @@
     return shade;
   });
 
+  // Where the browser supports scroll-driven animations, the shrink and the
+  // darkening run there, on the scroll thread, so they stay locked to the
+  // page however fast it is flung. Each covered section follows a view
+  // timeline on the section that slides over it. The script below still
+  // works out the cover for the film and the slideshow, and does the whole
+  // effect in browsers without support.
+  const cssCover = !!(window.CSS && CSS.supports("animation-timeline: view()") && CSS.supports("timeline-scope: --a"));
+  if (cssCover) {
+    const names = [];
+    stacks.forEach((section, i) => {
+      const next = stacks[i + 1];
+      if (!next) return;
+      const name = `--cover-${i}`;
+      names.push(name);
+      next.style.viewTimeline = `${name} block`;
+      section.style.animationTimeline = name;
+      shades[i].style.animationTimeline = name;
+      section.classList.add("has-cover");
+    });
+    mainEl.style.timelineScope = names.join(", ");
+    root.classList.add("css-cover");
+  }
+
   // A section pins once its end reaches the bottom of the screen. Pinned
   // sections report their pinned position, so also record where each one
   // sits in the normal page flow for links and the navigation.
@@ -475,6 +519,17 @@
       y += section.offsetHeight;
       return top;
     });
+    // The cover starts where the next section first sits on screen (higher
+    // than the bottom edge under a short hero on phones), as in onFrame().
+    if (cssCover) {
+      stacks.forEach((section, i) => {
+        if (!stacks[i + 1]) return;
+        const lead = Math.max(0, Math.round(vh - flowTops[i + 1]));
+        const start = lead ? `entry ${lead}px` : "";
+        section.style.animationRangeStart = start;
+        shades[i].style.animationRangeStart = start;
+      });
+    }
   }
 
   // Where an element sits in the page when nothing is pinned.
@@ -527,6 +582,7 @@
       const shade = shades[i];
       if (film && section === film.section) film.cover(p);
       if (carousel && section === carousel.section) carousel.cover(p);
+      if (cssCover) continue;
       if (p === 0) {
         if (shade.style.visibility !== "hidden") shade.style.visibility = "hidden";
         if (section.style.transform) {

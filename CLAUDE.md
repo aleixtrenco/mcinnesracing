@@ -305,6 +305,18 @@ far, so you don't need the earlier conversations.
     measured by a hidden probe; innerHeight where svh is missing), not
     innerHeight: phones change innerHeight as the address bar hides and
     shows, which made pinned sections jump while scrolling down.
+  - Where the browser has scroll-driven animations (`css-cover` on html),
+    the shrink and shade run in CSS on the scroll thread: site.js names a
+    view timeline on each next section (`--cover-N`, `timeline-scope` on
+    main) and the covered section and its shade animate on it
+    (`cover-shrink`, `cover-shade`, `--recede`), so fast flings stay in
+    sync. onFrame() still works out the cover for the film and slideshow,
+    and does the whole effect in other browsers. The shade has its own
+    layer (`will-change: opacity`) so it never repaints the section.
+  - Reveals that fire while the page is flung fast (over 3 px/ms) finish
+    at once instead of animating: many at once stuttered fast scrolling.
+    `dev/fast-scroll.js` flings a throttled phone down and up and reports
+    slow frames.
   - "Your brand on the bike" builds its first previews only after the
     section is near (120%) and scrolling has paused for 220 ms, then in an
     idle moment: doing it mid-scroll stuttered the partners transition.
