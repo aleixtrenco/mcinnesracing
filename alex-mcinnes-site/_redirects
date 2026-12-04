@@ -1,4 +1,7 @@
-# Netlify: keep the working files out of the public site.
+# Send the Netlify subdomain to the real domain so Google sees one site
+https://heartfelt-lily-8e8080.netlify.app/* https://mcinnesracing.com/:splat 301!
+
+# Keep the working files out of the public site.
 # They stay in the folder because tools/make-images.py builds from them.
 /source-images/*  /404.html  404!
 /tools/*          /404.html  404!

@@ -310,9 +310,9 @@ All copy is in `index.html`, in page order. Things that will need updating:
 | `source-images/` | Original photos that `tools/make-images.py` builds from |
 | `tools/make-images.py` | Image pipeline |
 | `favicon.svg`, `apple-touch-icon.png`, `og-image.jpg` | Browser icon (the race plate), home-screen icon, share image |
-| `robots.txt`, `sitemap.xml` | Search engine files |
+| `robots.txt`, `sitemap.xml` | Search engine files (update `lastmod` in the sitemap when the page changes) |
 | `404.html` | "Off the route" page for addresses that don't exist |
-| `_redirects` | Netlify rules that keep `source-images/`, `tools/` and this README private |
+| `_redirects` | Netlify rules: send the old `heartfelt-lily-8e8080.netlify.app` address to mcinnesracing.com, and keep `source-images/`, `tools/` and this README private |
 
 ## Design notes
 
