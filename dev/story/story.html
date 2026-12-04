@@ -13,7 +13,7 @@
          Portugal to Morocco route line
    12.45 night panel wipes in from the right behind a slanted red edge
    13.1  end card: logo, gold title, Road to Dakar 2027, mcinnesracing.com,
-         clear space for Instagram's link sticker; holds to the end
+         "Link in bio"; holds to the end
 -->
 <html lang="en">
 <head>
@@ -93,9 +93,9 @@ body { position: relative; color: var(--plate); font-family: "Archivo", sans-ser
 .url { position: absolute; left: 0; right: 0; top: 916px; font-size: 132px; font-stretch: 70%; text-transform: none; letter-spacing: .005em; }
 .url .dot { color: var(--red-bright); }
 .underline { position: absolute; left: 50%; top: 1056px; width: 760px; height: 12px; margin-left: -380px; background: var(--red); transform: skewX(-30deg); transform-origin: 0 50%; }
-.tap { position: absolute; left: 0; right: 0; top: 1120px; color: rgb(246 243 238 / .8); font-size: 28px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
-.tap svg { display: block; margin: 14px auto 0; }
-/* 1200 to 1470: left clear for the link sticker. */
+.tap { position: absolute; left: 0; right: 0; top: 1124px; color: rgb(246 243 238 / .8); font-size: 28px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+.tap .tag { font-size: 46px; padding: 14px 36px 12px 32px; }
+/* 1220 to 1470: left clear in case a link sticker is added. */
 .stripe { position: absolute; left: -60px; right: -60px; top: 1520px; height: 14px; background: var(--red); transform: skewY(-3deg); }
 .stripe.gold { top: 1552px; height: 6px; background: var(--gold); }
 </style>
@@ -139,9 +139,7 @@ body { position: relative; color: var(--plate); font-family: "Archivo", sans-ser
     <div class="site-label" id="siteLabel">Check out what I’ve been up to this year</div>
     <div class="url display" id="url">mcinnesracing<span class="dot">.com</span></div>
     <div class="underline" id="underline"></div>
-    <div class="tap" id="tap">Tap the link
-      <svg width="40" height="26" viewBox="0 0 40 26"><path d="M4 4 L20 20 L36 4" fill="none" stroke="#E5483D" stroke-width="6" stroke-linecap="square"/></svg>
-    </div>
+    <div class="tap" id="tap"><span class="tag">Link in bio</span></div>
     <div class="stripe" id="stripe"></div>
     <div class="stripe gold" id="stripe2"></div>
   </div>
@@ -250,9 +248,6 @@ window.seek = function (t) {
   const u = outExpo(p(t, E + 1.7, .9));
   $("#underline").style.transform = `skewX(-30deg) scaleX(${u})`;
   show("#tap", 2.3, 0, -20);
-  // a gentle bob on the arrow, three times, then it rests
-  const bob = t > E + 2.8 ? Math.max(0, Math.sin((t - E - 2.8) * Math.PI * 1.6)) * (t < E + 4.7 ? 1 : 0) : 0;
-  $("#tap svg").style.transform = `translateY(${bob * 10}px)`;
   const s = outExpo(p(t, E + .2, 1.1));
   $("#stripe").style.transform = `skewY(-3deg) translateX(${(1 - s) * -1300}px)`;
   const s2 = outExpo(p(t, E + .35, 1.1));
